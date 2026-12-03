@@ -4,8 +4,7 @@ using UnityEngine.Events;
 
 public class Keypad : MonoBehaviour
 {
-    [Header("Kod")]
-    [SerializeField] string correctCode = "1234";
+    [Header("Flaga po poprawnym kodzie")]
     [SerializeField] string flagOnSuccess = "drzwi_otwarte";
 
     [Header("Wyœwietlacz")]
@@ -19,11 +18,13 @@ public class Keypad : MonoBehaviour
 
     string input = "";
 
+    string CorrectCode => SecretCode.I.Code;
+
     void OnEnable() { input = ""; Refresh(); }   // czyœci kod po wejœciu w widok
 
     public void Press(string digit)
     {
-        if (input.Length >= correctCode.Length) return;
+        if (input.Length >= CorrectCode.Length) return;
         input += digit;
         Refresh();
         onDigit.Invoke();
@@ -33,7 +34,7 @@ public class Keypad : MonoBehaviour
 
     public void Submit()
     {
-        if (input == correctCode)
+        if (input == CorrectCode)
         {
             GameState.I.Set(flagOnSuccess);
             onSuccess.Invoke();
@@ -48,6 +49,6 @@ public class Keypad : MonoBehaviour
 
     void Refresh()
     {
-        if (display) display.text = input.PadRight(correctCode.Length, emptyChar);
+        if (display) display.text = input.PadRight(CorrectCode.Length, emptyChar);
     }
 }
